@@ -81,7 +81,7 @@ def readRsp( clientSock, tLock, cmdQ ):
 
                 #print(' {} - got lock'.format('readRsp'))
                 rspStr = ''
-                readyToRead, _, _ = select.select([clientSock],[],[],20)
+                readyToRead, _, _ = select.select([clientSock],[],[],30)
                 if readyToRead:
 
                     while readyToRead:
@@ -160,7 +160,14 @@ if __name__ == '__main__':
     # Each client will connect to the server with a new address.
     clientSocket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
-    connectType = input(' same, lan, internet, lan exact (s,l,i,lx,q) -> ')
+
+    while True:
+        connectType = input(' same, lan, internet, lan exact (s,l,i,lx,q) -> ')
+        if connectType not in ['s','l','i','lx','q']:
+            print(' Invalid entry, try again')
+            continue
+        else:
+            break
 
     if connectType == 'q':
         print()
